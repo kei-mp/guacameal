@@ -6,6 +6,46 @@
   <link rel="stylesheet" href="global.css">
 </head>
 <body>
-  <p>How many meals?</p>
+  <p>How many breakfasts?</p>
+  <input type="range" id="meal-slider" min="0" max="5" value="0">
+  <output id="slider-value" for="meal-slider">0</output>
+
+  <p>How many lunches?</p>
+  <input type="range" id="lunch-slider" min="0" max="5" value="0">
+  <output id="lunch-slider-value" for="lunch-slider">0</output>
+
+  <p>How many dinners?</p>
+  <input type="range" id="dinner-slider" min="0" max="5" value="0">
+  <output id="dinner-slider-value" for="dinner-slider">0</output>
+
+  <p>How many snack meals?</p>
+  <input type="range" id="snack-slider" min="0" max="5" value="0">
+  <output id="snack-slider-value" for="snack-slider">0</output>
+
+  <script>
+    const mealSlider = document.getElementById('meal-slider');
+    const mealOutput = document.getElementById('slider-value');
+    mealSlider.addEventListener('input', () => {
+      mealOutput.textContent = mealSlider.value;
+    });
+
+    const lunchSlider = document.getElementById('lunch-slider');
+    const lunchOutput = document.getElementById('lunch-slider-value');
+    lunchSlider.addEventListener('input', () => {
+      lunchOutput.textContent = lunchSlider.value;
+    });
+
+    const dinnerSlider = document.getElementById('dinner-slider');
+    const dinnerOutput = document.getElementById('dinner-slider-value');
+    dinnerSlider.addEventListener('input', () => {
+      dinnerOutput.textContent = dinnerSlider.value;
+    });
+
+    const snackSlider = document.getElementById('snack-slider');
+    const snackOutput = document.getElementById('snack-slider-value');
+    snackSlider.addEventListener('input', () => {
+      snackOutput.textContent = snackSlider.value;
+    });
+  </script>
 </body>
 </html>
