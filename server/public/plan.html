@@ -18,33 +18,21 @@
   <input type="range" id="dinner-slider" min="0" max="5" value="0">
   <output id="dinner-slider-value" for="dinner-slider">0</output>
 
-  <p>How many snack meals?</p>
+  <p>How many snacks (meal's worth)?</p>
   <input type="range" id="snack-slider" min="0" max="5" value="0">
   <output id="snack-slider-value" for="snack-slider">0</output>
 
+  <br/>
+  <button>Submit</button>
+
   <script>
-    const mealSlider = document.getElementById('meal-slider');
-    const mealOutput = document.getElementById('slider-value');
-    mealSlider.addEventListener('input', () => {
-      mealOutput.textContent = mealSlider.value;
-    });
-
-    const lunchSlider = document.getElementById('lunch-slider');
-    const lunchOutput = document.getElementById('lunch-slider-value');
-    lunchSlider.addEventListener('input', () => {
-      lunchOutput.textContent = lunchSlider.value;
-    });
-
-    const dinnerSlider = document.getElementById('dinner-slider');
-    const dinnerOutput = document.getElementById('dinner-slider-value');
-    dinnerSlider.addEventListener('input', () => {
-      dinnerOutput.textContent = dinnerSlider.value;
-    });
-
-    const snackSlider = document.getElementById('snack-slider');
-    const snackOutput = document.getElementById('snack-slider-value');
-    snackSlider.addEventListener('input', () => {
-      snackOutput.textContent = snackSlider.value;
+    const allSliders = document.querySelectorAll('input[type="range"]');
+    allSliders.forEach(slider => {
+      const output = slider.nextElementSibling;
+      output.textContent = slider.value;
+      slider.addEventListener('input', () => {
+        output.textContent = slider.value;
+      });
     });
   </script>
 </body>
